@@ -1,5 +1,7 @@
 # strictdoc-integration-extension — AI-DLC StrictDoc traceability plugin
 
+[English](README.md) | [日本語](README.ja.md)
+
 > An **AI-DLC plugin**: realizes AI-DLC's phase documentation as
 > StrictDoc SDoc at element granularity, so requirement → design →
 > verification traceability is machine-visible and ReqIF-ready for

@@ -1,0 +1,1 @@
+{"stage": "requirements-analysis", "upstream_ids": [], "coverage": [{"id": "FR1", "status": "OK"}, {"id": "FR2", "status": "OK"}, {"id": "NFR1", "status": "OK"}], "reverse": []}

@@ -1,0 +1,134 @@
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: MID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: TEXT
+  FIELDS:
+  - TITLE: MID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: MID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: CATEGORY
+    TYPE: SingleChoice(FR, NFR, US, AC)
+    REQUIRED: False
+  - TITLE: ARTIFACT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ATTRIBUTES
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: Parent
+    ROLE: Refines
+  - TYPE: Parent
+    ROLE: Implements
+  - TYPE: Parent
+    ROLE: Verifies
+- TAG: DESIGN_ELEMENT
+  FIELDS:
+  - TITLE: MID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: UNIT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ARTIFACT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ATTRIBUTES
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: Parent
+    ROLE: Implements
+  - TYPE: Parent
+    ROLE: Refines
+  - TYPE: Parent
+    ROLE: Verifies
+- TAG: VERIFICATION
+  FIELDS:
+  - TITLE: MID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ARTIFACT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ALM_ATTRIBUTES
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: Parent
+    ROLE: Verifies
+  - TYPE: Parent
+    ROLE: Refines
+  - TYPE: Parent
+    ROLE: Implements

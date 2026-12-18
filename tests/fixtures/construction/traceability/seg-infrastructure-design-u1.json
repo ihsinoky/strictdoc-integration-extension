@@ -1,0 +1,1 @@
+{"stage": "infrastructure-design", "unit": "u1-sampler", "upstream_ids": ["NFR1.1"], "coverage": [{"id": "NFR1.1", "status": "OK", "target": "In-process handoff queue (single-host deployment)"}], "reverse": []}

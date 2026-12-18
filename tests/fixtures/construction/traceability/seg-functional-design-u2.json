@@ -1,0 +1,1 @@
+{"stage": "functional-design", "unit": "u2-exporter", "upstream_ids": ["FR2"], "coverage": [{"id": "FR2", "status": "OK", "target": "BR1.1"}, {"id": "FR2", "status": "OK", "target": "BR2.1"}], "reverse": []}

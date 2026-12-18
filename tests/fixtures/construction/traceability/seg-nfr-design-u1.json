@@ -1,0 +1,1 @@
+{"stage": "nfr-design", "unit": "u1-sampler", "upstream_ids": ["NFR1.1"], "coverage": [{"id": "NFR1.1", "status": "OK", "target": "In-memory ring buffer sized for 1 MB of samples"}], "reverse": []}

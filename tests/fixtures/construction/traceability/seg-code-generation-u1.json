@@ -1,0 +1,1 @@
+{"stage": "code-generation", "unit": "u1-sampler", "upstream_ids": ["BR1.1", "BR1.2", "NFR1.1"], "coverage": [{"id": "BR1.1", "status": "OK", "target": "src/sampler/buffer.ts"}, {"id": "BR1.2", "status": "OK", "target": "src/sampler/clock.ts"}, {"id": "NFR1.1", "status": "OK", "target": "src/sampler/handoff.ts"}], "reverse": []}

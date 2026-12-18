@@ -1,0 +1,31 @@
+{
+  "criteria": "granularity-criteria.md (strictdoc plugin knowledge)",
+  "decisions": [
+    {
+      "action": "no_split",
+      "criteria": [
+        "GC-N1"
+      ],
+      "notes": "Single obligation under one condition.",
+      "parent": "FR-001"
+    },
+    {
+      "action": "no_split",
+      "criteria": [
+        "GC-N0"
+      ],
+      "notes": "One decision, no condition.",
+      "parent": "DE-001"
+    },
+    {
+      "action": "no_split",
+      "criteria": [
+        "GC-N0"
+      ],
+      "notes": "One check.",
+      "parent": "VT-001"
+    }
+  ],
+  "produced_by": "refinement-agent",
+  "proposal_set": "clean-fixture"
+}

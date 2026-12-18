@@ -1,0 +1,21 @@
+{
+  "complete_chains_requirement_design_verification": [
+    [
+      "FR-001",
+      "DE-001",
+      "VT-001"
+    ]
+  ],
+  "dangling_references": [],
+  "gaps": [],
+  "nodes_by_type": {
+    "DESIGN_ELEMENT": 1,
+    "REQUIREMENT": 1,
+    "TEXT": 0,
+    "VERIFICATION": 1
+  },
+  "refined_children": [],
+  "refined_parent": "FR-001",
+  "relations_total": 2,
+  "traceable_nodes": 3
+}

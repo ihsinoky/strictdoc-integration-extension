@@ -1,0 +1,454 @@
+{
+  "documents": [
+    {
+      "file": "requirements.sdoc",
+      "title": "Data Logger Requirements",
+      "uid": "DOC-REQ"
+    },
+    {
+      "file": "design.sdoc",
+      "title": "Data Logger Design",
+      "uid": "DOC-DESIGN"
+    },
+    {
+      "file": "verification.sdoc",
+      "title": "Data Logger Verification",
+      "uid": "DOC-VERIF"
+    }
+  ],
+  "elements": [
+    {
+      "artifact": "user-stories.md",
+      "category": "US",
+      "doc": "DOC-REQ",
+      "parents": [],
+      "section": "User Stories",
+      "statement": "As a field operator, I want the logger to capture and deliver measurements without manual handling at the measurement site.",
+      "title": "Operator uses the logger unattended",
+      "type": "REQUIREMENT",
+      "uid": "US-001"
+    },
+    {
+      "artifact": "user-stories.md",
+      "category": "AC",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "uid": "US-001"
+        }
+      ],
+      "section": "User Stories",
+      "statement": "Given a configured logger, when the sampling interval elapses, then a sample is stored together with its timestamp.",
+      "title": "Sample stored on interval",
+      "type": "REQUIREMENT",
+      "uid": "AC-001"
+    },
+    {
+      "artifact": "user-stories.md",
+      "category": "AC",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "uid": "US-001"
+        }
+      ],
+      "section": "User Stories",
+      "statement": "Given stored samples, when an export is requested, then the samples are delivered over the serial interface.",
+      "title": "Samples delivered on export request",
+      "type": "REQUIREMENT",
+      "uid": "AC-002"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall record sensor samples at a configurable sampling interval.",
+      "title": "Record samples at a configurable interval",
+      "type": "REQUIREMENT",
+      "uid": "FR-001"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall store each recorded sample together with its timestamp in non-volatile memory.",
+      "title": "Store samples with timestamps in non-volatile memory",
+      "type": "REQUIREMENT",
+      "uid": "FR-002"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "parts": [
+        {
+          "statement": "The logger shall export stored samples over the serial interface.",
+          "title": "Export samples over the serial interface",
+          "uid": "FR-003.1"
+        },
+        {
+          "statement": "The logger shall compress any export larger than 1 MB before transmission.",
+          "title": "Compress large exports",
+          "uid": "FR-003.2"
+        },
+        {
+          "statement": "The logger shall signal completion of an export with a status indicator.",
+          "title": "Signal export completion",
+          "uid": "FR-003.3"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall export stored samples over the serial interface, shall compress any export larger than 1 MB, and shall signal completion of an export with a status indicator.",
+      "title": "Export stored samples (compound)",
+      "type": "REQUIREMENT",
+      "uid": "FR-003"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall synchronise its clock from a host time command.",
+      "title": "Synchronise clock from a host command",
+      "type": "REQUIREMENT",
+      "uid": "FR-004"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "NFR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Non-Functional Requirements",
+      "statement": "Exporting 1 MB of stored samples shall complete within 10 seconds.",
+      "title": "Export throughput bound",
+      "type": "REQUIREMENT",
+      "uid": "NFR-001"
+    },
+    {
+      "artifact": "units-generation.md",
+      "doc": "DOC-DESIGN",
+      "parents": [],
+      "section": "Units",
+      "statement": "Unit responsible for acquiring sensor samples.",
+      "title": "Sampler Unit",
+      "type": "DESIGN_ELEMENT",
+      "uid": "U-1"
+    },
+    {
+      "artifact": "units-generation.md",
+      "doc": "DOC-DESIGN",
+      "parents": [],
+      "section": "Units",
+      "statement": "Unit responsible for persistent storage of samples.",
+      "title": "Storage Unit",
+      "type": "DESIGN_ELEMENT",
+      "uid": "U-2"
+    },
+    {
+      "artifact": "units-generation.md",
+      "doc": "DOC-DESIGN",
+      "parents": [],
+      "section": "Units",
+      "statement": "Unit responsible for delivering stored samples to a host.",
+      "title": "Export Unit",
+      "type": "DESIGN_ELEMENT",
+      "uid": "U-3"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-1"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-001"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that triggers sample acquisition on the configured interval.",
+      "title": "Sampler Component",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-001",
+      "unit": "U-1"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-2"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-002"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that persists samples with timestamps in a non-volatile ring buffer.",
+      "title": "Ring Buffer Store",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-002",
+      "unit": "U-2"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-3"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-003.1"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that streams stored samples over the serial interface.",
+      "title": "Serial Exporter",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-003",
+      "unit": "U-3"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-3"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-003.2"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that compresses export payloads larger than 1 MB.",
+      "title": "Export Compressor",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-004",
+      "unit": "U-3"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-3"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-003.3"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that drives the status indicator when an export completes.",
+      "title": "Status Indicator Driver",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-005",
+      "unit": "U-3"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-3"
+        },
+        {
+          "role": "Implements",
+          "uid": "NFR-001"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Design budget that allocates the export path a 10 second envelope for 1 MB of samples.",
+      "title": "Export Throughput Budget",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-006",
+      "unit": "U-3"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-001"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that samples are recorded at the configured interval.",
+      "title": "Test: sample recording",
+      "type": "VERIFICATION",
+      "uid": "VT-001"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-002"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that stored samples keep their timestamps across a power cycle.",
+      "title": "Test: timestamped storage persistence",
+      "type": "VERIFICATION",
+      "uid": "VT-002"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-003"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that stored samples are delivered over the serial interface.",
+      "title": "Test: serial export",
+      "type": "VERIFICATION",
+      "uid": "VT-003"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-004"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that exports larger than 1 MB are compressed before transmission.",
+      "title": "Test: large export compression",
+      "type": "VERIFICATION",
+      "uid": "VT-004"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-006"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that exporting 1 MB of samples completes within 10 seconds.",
+      "title": "Test: export throughput",
+      "type": "VERIFICATION",
+      "uid": "VT-005"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall validate each host command before execution, shall reject any command with an invalid checksum without changing state, and shall log every rejected command together with its reception timestamp.",
+      "title": "Validate, reject and log host commands (compound)",
+      "type": "REQUIREMENT",
+      "uid": "FR-005"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "The logger shall provide all of the following operator indications: (1) a recording indication while sampling is active; (2) a storage-warning indication when free storage falls below 10 percent; (3) a fault indication when a sensor read fails.",
+      "title": "Operator indications (compound, embedded enumeration)",
+      "type": "REQUIREMENT",
+      "uid": "FR-006"
+    },
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [
+        {
+          "role": "Refines",
+          "uid": "US-001"
+        }
+      ],
+      "section": "Functional Requirements",
+      "statement": "When the sampling interval elapses, the logger shall record one sample.",
+      "title": "Record one sample per interval (atomic control)",
+      "type": "REQUIREMENT",
+      "uid": "FR-007"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "uid": "U-3"
+        },
+        {
+          "role": "Implements",
+          "uid": "FR-003"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that buffers export jobs in a volatile FIFO queue held in RAM, with no persistence across power cycles, and encodes export payloads in base64 before serial transmission.",
+      "title": "Export Job Pipeline (compound, two decisions)",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-007",
+      "unit": "U-3"
+    }
+  ],
+  "id_less_artifacts": [
+    {
+      "doc": "DOC-REQ",
+      "file": "ideation-notes.md",
+      "section": "Unstructured Material",
+      "text": "Ideation note (no element IDs): early field notes mention that operators dislike visiting the site at night, and that a future variant might add wireless export. Not decomposed into requirements."
+    }
+  ],
+  "system": "Generic Data Logger (fictional, product-independent fixture)"
+}

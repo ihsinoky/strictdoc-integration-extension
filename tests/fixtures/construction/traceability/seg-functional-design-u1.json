@@ -1,0 +1,1 @@
+{"stage": "functional-design", "unit": "u1-sampler", "upstream_ids": ["FR1"], "coverage": [{"id": "FR1", "status": "OK", "target": "BR1.1, BR1.2"}], "reverse": []}

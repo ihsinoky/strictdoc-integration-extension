@@ -1,0 +1,11 @@
+{
+  "coverage": [
+    {
+      "id": "FR-001",
+      "status": "OK"
+    }
+  ],
+  "reverse": [],
+  "stage": "requirements-analysis",
+  "upstream_ids": []
+}

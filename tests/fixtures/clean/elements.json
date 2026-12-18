@@ -1,0 +1,65 @@
+{
+  "documents": [
+    {
+      "file": "requirements.sdoc",
+      "title": "Clean Requirements",
+      "uid": "DOC-REQ"
+    },
+    {
+      "file": "design.sdoc",
+      "title": "Clean Design",
+      "uid": "DOC-DESIGN"
+    },
+    {
+      "file": "verification.sdoc",
+      "title": "Clean Verification",
+      "uid": "DOC-VERIF"
+    }
+  ],
+  "elements": [
+    {
+      "artifact": "requirements-analysis.md",
+      "category": "FR",
+      "doc": "DOC-REQ",
+      "parents": [],
+      "section": "Functional Requirements",
+      "statement": "The logger shall record one sample when the interval elapses.",
+      "title": "Record one sample",
+      "type": "REQUIREMENT",
+      "uid": "FR-001"
+    },
+    {
+      "artifact": "domain-design.md",
+      "doc": "DOC-DESIGN",
+      "parents": [
+        {
+          "role": "Implements",
+          "uid": "FR-001"
+        }
+      ],
+      "section": "Design Elements",
+      "statement": "Component that records one sample when the interval elapses.",
+      "title": "Sampler Component",
+      "type": "DESIGN_ELEMENT",
+      "uid": "DE-001",
+      "unit": "U-1"
+    },
+    {
+      "artifact": "verification-plan.md",
+      "doc": "DOC-VERIF",
+      "parents": [
+        {
+          "role": "Verifies",
+          "uid": "DE-001"
+        }
+      ],
+      "section": "Verification Items",
+      "statement": "Verify that one sample is recorded when the interval elapses.",
+      "title": "Test: sample recording",
+      "type": "VERIFICATION",
+      "uid": "VT-001"
+    }
+  ],
+  "id_less_artifacts": [],
+  "system": "Minimal clean fixture (no gaps, no refinement)"
+}

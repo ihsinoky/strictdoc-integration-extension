@@ -1,0 +1,1 @@
+{"stage": "code-generation", "unit": "u2-exporter", "upstream_ids": ["BR1.1", "BR2.1", "NFR1.1"], "coverage": [{"id": "BR1.1", "status": "OK", "target": "src/exporter/compress.ts"}, {"id": "BR2.1", "status": "OK", "target": "src/exporter/receive.ts"}, {"id": "NFR1.1", "status": "OK", "target": "src/exporter/transmit.ts"}], "reverse": []}

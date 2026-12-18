@@ -1,0 +1,47 @@
+{
+  "mids": {
+    "doc|DOC-DESIGN": "Mddd9272ca6ae3a727d21cfb100a3a0c0",
+    "doc|DOC-REQ": "M5474292c546656e92bac7402716e5302",
+    "doc|DOC-VERIF": "Mf66c6659fb9b56acef9f29ec916f3d70",
+    "node|AC-001": "M49e026e57446f97ad607c5d20a07b0a2",
+    "node|AC-002": "M16587286a5a2d0e5e7e5c41b63509c36",
+    "node|DE-001": "Mb0e68d5019c00d8285a9dd283fa475b6",
+    "node|DE-002": "Mf3ba56456c49e480b2891d318dc3b027",
+    "node|DE-003": "M1f05d24bc2f243113e447c0930fcf836",
+    "node|DE-004": "M421e06d64a6415352c4fbf33c7ec9dfb",
+    "node|DE-005": "M9bc6d4020442a8c08283e75cdfd72d7b",
+    "node|DE-006": "M3451927aecaa13edcfab3f153d7ace05",
+    "node|FR-001": "Mf217a585cf70443bb2e1d3233f13f1dc",
+    "node|FR-002": "M39e477d92eeaea9a5e42ff806e276339",
+    "node|FR-003": "Md8ce7bc06cd6651354df61d3d1357684",
+    "node|FR-003.1": "M49774f2b32784ba2e2676f61f3292790",
+    "node|FR-003.2": "Mbeb8df971927dda47f69aace5d2ff3c1",
+    "node|FR-003.3": "Me2d0a36ca72756897e7a3ea6a2b20d0d",
+    "node|FR-004": "M146e7cc4c79676f2923e1fda5fb37d71",
+    "node|NFR-001": "M3de6456515be91b89e05b13f20bd4553",
+    "node|U-1": "Mfedd3b1cf1bdc0ee257f969f5f8f03df",
+    "node|U-2": "M3412ea90125c8e00eec103f98c2c16b9",
+    "node|U-3": "M92b8604ac61c504f657856d9fc3b6a26",
+    "node|US-001": "M362fe38f416f87e17729a59506d5abce",
+    "node|VT-001": "M4d6e0456190267723733fc3179700d08",
+    "node|VT-002": "Ma4b3a72a92257ca357c949c5c68b21cd",
+    "node|VT-003": "Macdd64bc4bf647efe56eee57cf7548bd",
+    "node|VT-004": "M101694cf4e4d77a8d2bec430ea373db9",
+    "node|VT-005": "M1518537473828fd836d5d136197f6142",
+    "section|SEC-DESIGN-1": "M53d39548c5277a351b3ad832a4292e4f",
+    "section|SEC-DESIGN-2": "M856fb5f3397b86219867bd109aa82730",
+    "section|SEC-REQ-1": "Mba9c6fa802271bf7c3bd570cbd252547",
+    "section|SEC-REQ-2": "M0ac2cdde62c389224a57f31229c64f7e",
+    "section|SEC-REQ-3": "Mf4846c8c224fccecc95fff03f7256a18",
+    "section|SEC-REQ-4": "M366d3b686194c64f11ce2c865dd090b7",
+    "section|SEC-VERIF-1": "M6a185e0f53fba86592076b61489a129b",
+    "text|DOC-REQ|Unstructured Material|ideation-notes.md": "M81225c293d329de923902c77d4762a21"
+  },
+  "splits": {
+    "FR-003": [
+      "FR-003.1",
+      "FR-003.2",
+      "FR-003.3"
+    ]
+  }
+}

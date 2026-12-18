@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned StrictDoc
+        run: python -m pip install strictdoc==0.32.2
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Python tests (deterministic tools, pinned StrictDoc)
+        run: STRICTDOC_BIN="$(command -v strictdoc)" python -m unittest discover -s tests -v
+
+      - name: Package content tests
+        run: bun test tests/plugin.test.ts

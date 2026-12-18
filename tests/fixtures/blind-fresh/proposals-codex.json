@@ -1,0 +1,209 @@
+{
+  "proposal_set": "blind-fresh-codex",
+  "produced_by": "refinement-agent",
+  "brief": "docs/design/refinement-agent-brief.md",
+  "criteria": "strictdoc/knowledge/strictdoc-refinement-agent/granularity-criteria.md",
+  "decisions": [
+    {
+      "parent": "US-001",
+      "action": "no_split",
+      "criteria": ["GC-N7", "GC-N2"],
+      "notes": "Downstream items cover booking, cancellation and changes. Flag for adjudication: do they fully cover managing a reservation from home without visiting the front desk, or does that intent need additional coverage?"
+    },
+    {
+      "parent": "AC-001",
+      "action": "no_split",
+      "criteria": ["GC-N3"],
+      "notes": "The Given/When/Then clauses together specify one booking outcome: holding the requested free slot under the resident's name."
+    },
+    {
+      "parent": "AC-002",
+      "action": "no_split",
+      "criteria": ["GC-N3"],
+      "notes": "The Given/When/Then clauses together specify that cancelling a held reservation before the deadline makes the slot available again."
+    },
+    {
+      "parent": "FR-001",
+      "action": "no_split",
+      "criteria": ["GC-N1"],
+      "notes": "Placing a hold for the requesting resident is the single behaviour triggered by a request for a still-free slot."
+    },
+    {
+      "parent": "FR-002",
+      "action": "split",
+      "criteria": ["GC-S1", "GC-N1"],
+      "notes": "Confirmation email, ledger entry and caretaker notification can each pass or fail independently. Equipment use qualifies the caretaker notification.",
+      "parts": [
+        {
+          "uid": "FR-002.1",
+          "title": "Email booking confirmation",
+          "statement": "The system shall send a booking confirmation to the resident by email."
+        },
+        {
+          "uid": "FR-002.2",
+          "title": "Record reservation in the booking ledger",
+          "statement": "The system shall record the reservation in the booking ledger."
+        },
+        {
+          "uid": "FR-002.3",
+          "title": "Notify the caretaker about equipment bookings",
+          "statement": "The system shall notify the facility caretaker of any booking that includes the use of center equipment."
+        }
+      ]
+    },
+    {
+      "parent": "FR-003",
+      "action": "split",
+      "criteria": ["GC-S2", "GC-N2"],
+      "notes": "Each listed field is required and its display can be checked independently. The current-week qualifier applies to the booked time ranges.",
+      "parts": [
+        {
+          "uid": "FR-003.1",
+          "title": "Display the room name",
+          "statement": "The system shall display the room name on the public booking board."
+        },
+        {
+          "uid": "FR-003.2",
+          "title": "Display this week's booked time ranges",
+          "statement": "The system shall display the booked time ranges for the current week on the public booking board."
+        },
+        {
+          "uid": "FR-003.3",
+          "title": "Display each reservation's group name",
+          "statement": "The system shall display the name of the group holding each reservation on the public booking board."
+        }
+      ]
+    },
+    {
+      "parent": "FR-004",
+      "action": "no_split",
+      "criteria": ["GC-N2"],
+      "notes": "Cancelled reservations define the scope of the same retention obligation, and the three-year period and fiscal-year reference define its cutoff."
+    },
+    {
+      "parent": "FR-005",
+      "action": "flag",
+      "criteria": ["GC-N5", "GC-S2"],
+      "notes": "Each payment uses one method. Confirm whether every listed method must be available to residents as an independently testable capability, or whether the list describes a choice that should remain in one node."
+    },
+    {
+      "parent": "FR-006",
+      "action": "split",
+      "criteria": ["GC-S4"],
+      "notes": "Release upon an unpaid deadline and release upon an emergency room closure are separately testable trigger-behaviour pairs.",
+      "parts": [
+        {
+          "uid": "FR-006.1",
+          "title": "Release a held slot after an unpaid deadline",
+          "statement": "The system shall release a held slot when the payment deadline passes without payment."
+        },
+        {
+          "uid": "FR-006.2",
+          "title": "Release a held slot upon emergency room closure",
+          "statement": "The system shall release a held slot when the center closes the room for emergency maintenance."
+        }
+      ]
+    },
+    {
+      "parent": "FR-007",
+      "action": "no_split",
+      "criteria": ["GC-N1", "GC-N2", "GC-N5"],
+      "notes": "Target-slot availability and avoiding cancellation and rebooking qualify the same reservation change. Flag for adjudication: must date and starting-time changes be accepted as separate capabilities, and may both be changed in one operation?"
+    },
+    {
+      "parent": "NFR-001",
+      "action": "no_split",
+      "criteria": ["GC-N1", "GC-N2"],
+      "notes": "The two-second threshold and normal operating conditions define the acceptance test for one booking response obligation."
+    },
+    {
+      "parent": "U-1",
+      "action": "split",
+      "criteria": ["GC-S2", "GC-S3"],
+      "notes": "Each listed responsibility is assigned to the Booking Unit and can be reviewed or reassigned independently.",
+      "parts": [
+        {
+          "uid": "U-1.1",
+          "title": "Booking Unit ownership of room reservations",
+          "statement": "The Booking Unit is responsible for room reservations."
+        },
+        {
+          "uid": "U-1.2",
+          "title": "Booking Unit ownership of slot availability",
+          "statement": "The Booking Unit is responsible for slot availability."
+        },
+        {
+          "uid": "U-1.3",
+          "title": "Booking Unit ownership of the public booking board",
+          "statement": "The Booking Unit is responsible for the public booking board."
+        }
+      ]
+    },
+    {
+      "parent": "DE-001",
+      "action": "split",
+      "criteria": ["GC-S3", "GC-N1"],
+      "notes": "Maintaining availability and placing a hold on request are separate component responsibilities. Request arrival is the trigger for hold placement.",
+      "parts": [
+        {
+          "uid": "DE-001.1",
+          "title": "Track availability for every room slot",
+          "statement": "The Slot Availability Tracker tracks the availability of every room slot."
+        },
+        {
+          "uid": "DE-001.2",
+          "title": "Place a hold on the requested slot",
+          "statement": "The Slot Availability Tracker places a hold on a room slot when a booking request arrives for that slot."
+        }
+      ]
+    },
+    {
+      "parent": "DE-002",
+      "action": "split",
+      "criteria": ["GC-S3", "GC-N2"],
+      "notes": "Primary storage and backup encryption can be changed independently. The database location qualifies storage, and the manager-only passphrase qualifies backup encryption.",
+      "parts": [
+        {
+          "uid": "DE-002.1",
+          "title": "Store reservations in an embedded SQLite database",
+          "statement": "The Reservation Store stores reservations in an embedded SQLite database file on the center's office PC."
+        },
+        {
+          "uid": "DE-002.2",
+          "title": "Encrypt the nightly reservation backup",
+          "statement": "The Reservation Store encrypts the nightly backup archive of the embedded SQLite reservation database file on the center's office PC with a passphrase known only to the center manager."
+        }
+      ]
+    },
+    {
+      "parent": "DE-003",
+      "action": "split",
+      "criteria": ["GC-S3", "GC-N1"],
+      "notes": "Output format and update policy can change independently. Creation, change and cancellation define when the same regeneration policy applies.",
+      "parts": [
+        {
+          "uid": "DE-003.1",
+          "title": "Render the public booking board as a static page",
+          "statement": "The Booking Board Renderer renders the public booking board as a static page."
+        },
+        {
+          "uid": "DE-003.2",
+          "title": "Regenerate the public booking board on reservation events",
+          "statement": "The Booking Board Renderer regenerates the public booking board page whenever a reservation is created, changed, or cancelled."
+        }
+      ]
+    },
+    {
+      "parent": "VT-001",
+      "action": "no_split",
+      "criteria": ["GC-N1"],
+      "notes": "The verification checks hold placement under the single condition that a booking request targets a still-free slot."
+    },
+    {
+      "parent": "VT-002",
+      "action": "no_split",
+      "criteria": ["GC-N1"],
+      "notes": "The verification checks that the public booking board shows a reservation after its creation."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"stage": "nfr-requirements", "unit": "u2-exporter", "upstream_ids": ["NFR1"], "coverage": [{"id": "NFR1", "status": "OK", "target": "NFR1.1"}], "reverse": []}
